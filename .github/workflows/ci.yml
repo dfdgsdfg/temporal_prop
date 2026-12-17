@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  verify:
+    name: Analyze, test, and dry-run
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read pinned Flutter version
+        id: flutter
+        run: echo "version=$(sed -n 's/^flutter = "\(.*\)"/\1/p' .mise.toml)" >> "$GITHUB_OUTPUT"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.flutter.outputs.version }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Format check
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Static analysis
+        run: dart analyze
+
+      - name: temporal_prop_core tests
+        run: dart run tool/test_core.dart packages/temporal_prop_core/test
+
+      - name: temporal_prop tests
+        run: dart run tool/test_core.dart packages/temporal_prop/test
+
+      - name: temporal_prop_flutter tests
+        run: flutter test packages/temporal_prop_flutter/test
+
+      - name: membership_episode_example tests
+        run: dart run tool/test_core.dart examples/membership_episode_example/test
+
+      - name: temporal_prop_core example
+        run: dart run --enable-asserts packages/temporal_prop_core/example/example.dart
+
+      - name: temporal_prop examples
+        run: |
+          for example in packages/temporal_prop/example/*.dart; do
+            echo "::group::$example"
+            dart run --enable-asserts "$example"
+            echo "::endgroup::"
+          done
+
+      - name: Publication dry run of temporal_prop_core
+        working-directory: packages/temporal_prop_core
+        run: dart pub publish --dry-run
+
+      - name: Publication dry run of temporal_prop
+        working-directory: packages/temporal_prop
+        run: dart pub publish --dry-run
+
+      - name: Publication dry run of temporal_prop_flutter
+        working-directory: packages/temporal_prop_flutter
+        run: flutter pub publish --dry-run

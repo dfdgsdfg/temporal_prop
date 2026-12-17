@@ -160,9 +160,9 @@ dart run temporal_prop:temporal_hunt run --flutter --coverage \
 
 Replay shrunk sequences or browse reachable state cards interactively inside
 Flutter's `@Preview()` (see
-[preview_replay_and_gallery.dart](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop_flutter/example/preview_replay_and_gallery.dart)
+[preview_replay_and_gallery.dart](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop_flutter/example/preview_replay_and_gallery.dart)
 for both `TemporalReplayPreview` and `TemporalStateGallery`, and
-[Visual State Screenshots and `@Preview` Replay](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop_flutter/doc/visual_state_verification.md)):
+[Visual State Screenshots and `@Preview` Replay](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop_flutter/doc/visual_state_verification.md)):
 
 ```dart
 @Preview(group: 'Temporal Prop', name: 'Route Pop Bug Replay')
@@ -191,25 +191,25 @@ during `flutter run`, set `TemporalRegistry.enabled = true` or pass
 
 | File | Description |
 |---|---|
-| [example.dart](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop_flutter/example/example.dart) | Flutter demo wiring `TemporalNavigatorObserver`, `FlutterTemporalSpecs`, `TemporalWidgetScope.schedulePostFrame`, `TemporalAsyncZone`, modal dialog, and detail route |
-| [controller_leak_detection.dart](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop_flutter/example/controller_leak_detection.dart) | Widgets demonstrating `didUpdateWidget` controller overwrite and async `create-after-dispose` leaks caught via `TemporalAllocationTracker` |
-| [preview_replay_and_gallery.dart](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop_flutter/example/preview_replay_and_gallery.dart) | Flutter `@Preview` showcase using `TemporalReplayPreview` and `TemporalStateGallery` |
-| [widget_frame_ordering.dart](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop_flutter/example/widget_frame_ordering.dart) | Pure-Dart verification suite across `ElementTreeLifecycleModel`, `FlutterFrameSchedulerModel`, and `GesturePointerFocusModel` |
+| [example.dart](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop_flutter/example/example.dart) | Flutter demo wiring `TemporalNavigatorObserver`, `FlutterTemporalSpecs`, `TemporalWidgetScope.schedulePostFrame`, `TemporalAsyncZone`, modal dialog, and detail route |
+| [controller_leak_detection.dart](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop_flutter/example/controller_leak_detection.dart) | Widgets demonstrating `didUpdateWidget` controller overwrite and async `create-after-dispose` leaks caught via `TemporalAllocationTracker` |
+| [preview_replay_and_gallery.dart](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop_flutter/example/preview_replay_and_gallery.dart) | Flutter `@Preview` showcase using `TemporalReplayPreview` and `TemporalStateGallery` |
+| [widget_frame_ordering.dart](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop_flutter/example/widget_frame_ordering.dart) | Pure-Dart verification suite across `ElementTreeLifecycleModel`, `FlutterFrameSchedulerModel`, and `GesturePointerFocusModel` |
 
 ## Documentation
 
-- [Flutter UI Bug and Memory Leak Hunting Scenarios](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop_flutter/doc/flutter_hunting_scenarios.md) — end-to-end Flutter playbooks for route-pop/double-modal exploration, LCOV hill-climbing, and `notDisposed` / `notGced` leak hunting
-- [Catching Real Flutter Timing Bugs](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop_flutter/doc/flutter_timing_bugs.md) — recipes for route pop gaps, double modals, ghost post-frame callbacks, build-phase side effects, and timer leaks
-- [Visual State Screenshots and `@Preview` Replay](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop_flutter/doc/visual_state_verification.md) — per-state PNG sweeps, shrunk counterexample filmstrips, capture checklist, and IDE `@Preview` widgets
-- [Flutter UI Hill-Climbing with `temporal_hunt`](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop_flutter/doc/flutter_hill_climbing.md) — `runWidgetPropertyTest` + `temporal_hunt --flutter --coverage` + LCOV diff loop
-- [When to Use `temporal_prop`](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/doc/when_to_use.md) — cross-boundary async teardown, channels, and ordering overview
-- [Temporal Architecture Spec](https://github.com/dfdgsdfg/fp_di/blob/main/specs/temporal/architecture/spec.md) — adapter contracts and Flutter model boundaries
+- [Flutter UI Bug and Memory Leak Hunting Scenarios](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop_flutter/doc/flutter_hunting_scenarios.md) — end-to-end Flutter playbooks for route-pop/double-modal exploration, LCOV hill-climbing, and `notDisposed` / `notGced` leak hunting
+- [Catching Real Flutter Timing Bugs](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop_flutter/doc/flutter_timing_bugs.md) — recipes for route pop gaps, double modals, ghost post-frame callbacks, build-phase side effects, and timer leaks
+- [Visual State Screenshots and `@Preview` Replay](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop_flutter/doc/visual_state_verification.md) — per-state PNG sweeps, shrunk counterexample filmstrips, capture checklist, and IDE `@Preview` widgets
+- [Flutter UI Hill-Climbing with `temporal_hunt`](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop_flutter/doc/flutter_hill_climbing.md) — `runWidgetPropertyTest` + `temporal_hunt --flutter --coverage` + LCOV diff loop
+- [When to Use `temporal_prop`](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/doc/when_to_use.md) — cross-boundary async teardown, channels, and ordering overview
+- [Temporal Architecture Spec](https://github.com/dfdgsdfg/temporal_prop/blob/main/specs/temporal/architecture/spec.md) — adapter contracts and Flutter model boundaries
 
 ## Agent Skills
 
 `temporal_prop_flutter` bundles a Dart `package:skills`-compliant skill under `skills/`:
 
-- [`temporal-prop-flutter-lifecycle`](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop_flutter/skills/temporal-prop-flutter-lifecycle/SKILL.md) — pure-Dart Flutter lifecycle model checking and live `TemporalWidgetScope` / `TemporalAsyncZone` testing
+- [`temporal-prop-flutter-lifecycle`](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop_flutter/skills/temporal-prop-flutter-lifecycle/SKILL.md) — pure-Dart Flutter lifecycle model checking and live `TemporalWidgetScope` / `TemporalAsyncZone` testing
 
 Install bundled skills into your workspace with:
 

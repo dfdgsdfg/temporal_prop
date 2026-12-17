@@ -2,16 +2,7 @@ include: package:lints/recommended.yaml
 
 analyzer:
   exclude:
-    - benchmark/signal/**
-    - benchmark/alien_signals/**
-    - benchmark/listen_it/**
-    - benchmark/.signal_runner/**
-    - benchmark/.listenable_runner/**
-    - benchmark/.di_runner/**
-    - benchmark/.sm_runner/**
-    - benchmark/.vm_runner/**
-    - benchmark/.router_runner/**
-    - benchmark/targets/**
+    - build/**
     - tmp/**
   language:
     strict-casts: true
@@ -22,7 +13,7 @@ analyzer:
 
 linter:
   rules:
-    # Existing fp_di library rules
+    # Core library hygiene
     always_declare_return_types: true
     avoid_dynamic_calls: true
     directives_ordering: true
@@ -36,9 +27,6 @@ linter:
     cancel_subscriptions: true
 
     # Bug prevention & correctness
-    # `avoid_type_to_string` is intentionally omitted because library
-    # diagnostics, `DiKey`, `DiError`/`DiException`, DevTools JSON, and
-    # `*ShapeGraph` labels intentionally format `$T` and `${x.runtimeType}`.
     throw_in_finally: true
     literal_only_boolean_expressions: true
     no_self_assignments: true

@@ -2,7 +2,7 @@
 // safety, stuttering, WF, SF, deadlock, constraint, view, symmetry, and witness
 // scenario of verification/tla/differential/Differential.tla.
 //
-// Run: dart run agents/scripts/test_core.dart verification/test
+// Run: dart run tool/test_core.dart verification/test
 import 'dart:convert';
 import 'dart:io';
 

@@ -541,7 +541,7 @@ void main() {
 
           final r1 = await Process.run(Platform.resolvedExecutable, [
             'run',
-            'agents/scripts/temporal_hunt.dart',
+            'packages/temporal_prop/bin/temporal_hunt.dart',
             'run',
             '--target',
             'examples/membership_episode_example/bin/hunt_episode.dart',
@@ -574,7 +574,7 @@ void main() {
 
           final r2 = await Process.run(Platform.resolvedExecutable, [
             'run',
-            'agents/scripts/temporal_hunt.dart',
+            'packages/temporal_prop/bin/temporal_hunt.dart',
             'run',
             '--target',
             'examples/membership_episode_example/bin/hunt_episode.dart',
@@ -596,7 +596,7 @@ void main() {
 
           final rDiff = await Process.run(Platform.resolvedExecutable, [
             'run',
-            'agents/scripts/temporal_hunt.dart',
+            'packages/temporal_prop/bin/temporal_hunt.dart',
             'diff',
             shallowOut,
             guidedOut,
@@ -722,8 +722,8 @@ void main() {
 Directory _findWorkspaceRoot() {
   var dir = Directory.current;
   while (true) {
-    if (Directory('${dir.path}/agents').existsSync() &&
-        Directory('${dir.path}/specs').existsSync()) {
+    if (File('${dir.path}/pubspec.yaml').existsSync() &&
+        Directory('${dir.path}/packages/temporal_prop').existsSync()) {
       return dir;
     }
     final parent = dir.parent;

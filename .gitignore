@@ -1,0 +1,12 @@
+.dart_tool/
+.DS_Store
+.idea/
+.metadata
+.packages
+build/
+.flutter-plugins-dependencies
+coverage/
+output/
+tmp/
+specs/**/plan.md
+verification/.toolchain/

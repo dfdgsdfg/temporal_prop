@@ -98,7 +98,7 @@ debug and test execution and disappear completely from release AOT builds.
 
 ## Verification
 
-- <a id="v-t-ar-tp-001"></a>**V-T-AR-TP-001** `[test]` Given `packages/temporal_prop`, when core tests run on the Dart VM via `agents/scripts/test_core.dart`, then all core tests pass without the Flutter engine. Covers: R-US-AR-TP-001, R-UC-AR-TP-001.
+- <a id="v-t-ar-tp-001"></a>**V-T-AR-TP-001** `[test]` Given `packages/temporal_prop`, when core tests run on the Dart VM via `tool/test_core.dart`, then all core tests pass without the Flutter engine. Covers: R-US-AR-TP-001, R-UC-AR-TP-001.
 - <a id="v-l-ar-tp-001"></a>**V-L-AR-TP-001** `[lint]` Given workspace manifests and source files, when `dart analyze` and manifest inspection run, then `packages/temporal_prop/pubspec.yaml` declares zero runtime dependencies, core code has no Flutter imports, and `temporal_prop_flutter` imports no `temporal_prop/lib/src` path. Covers: R-US-AR-TP-001, R-UC-AR-TP-001.
 - <a id="v-t-ar-tp-002"></a>**V-T-AR-TP-002** `[test]` Given algebraic `TemporalSpec` values, when constructed atomically and combined with `+`, `prefixed`, `when`, `whenExpr`, `contramap*`, `without`, and `overriddenBy`, then monoid, functor, distributivity, and scoping laws hold. Covers: R-US-AR-TP-002, R-UC-AR-TP-002.
 - <a id="v-t-ar-tp-003"></a>**V-T-AR-TP-003** `[test]` Given a Dart entrypoint mixing in `TemporalHostMixin` with a unique sentinel property name, when compiled with `dart compile exe` and executed with an invariant violation, then the binary exits 0 and its raw bytes do not contain the sentinel string. Covers: R-US-AR-TP-003, R-UC-AR-TP-003.

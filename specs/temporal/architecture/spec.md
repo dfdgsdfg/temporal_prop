@@ -224,9 +224,9 @@ module and contravariant functor over `SnapshotProperty` items:
 
 - **Layer:** unit
 - **Target:** `packages/temporal_prop` full test suite
-- **Files:** [`agents/scripts/test_core.dart`](../../../agents/scripts/test_core.dart), `packages/temporal_prop/test/`
+- **Files:** [`tool/test_core.dart`](../../../tool/test_core.dart), `packages/temporal_prop/test/`
 - **Fixtures:** none (pure Dart VM runner using `.dart_tool/package_config.json`)
-- **Pass:** `dart run agents/scripts/test_core.dart` exits 0 with all core tests passing.
+- **Pass:** `dart run tool/test_core.dart` exits 0 with all core tests passing.
 - **Evidence:** present
 
 ### <a id="v-l-ar-tp-001"></a>V-L-AR-TP-001 — `[lint]` Zero runtime dependencies and acyclic imports

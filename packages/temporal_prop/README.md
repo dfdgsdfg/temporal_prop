@@ -63,7 +63,7 @@ stats—reaching deep edge cases systematically without weakening your tests.
   that enforce invariants inside `assert` and
   lift onto `TemporalModel` via `withSpec` and `TemporalRefinement`.
 - **Zero runtime dependencies & split runtime core (`temporal_prop_core`).**
-  Use [`temporal_prop_core`](https://github.com/dfdgsdfg/fp_di/tree/main/packages/temporal_prop_core)
+  Use [`temporal_prop_core`](https://github.com/dfdgsdfg/temporal_prop/tree/main/packages/temporal_prop_core)
   in library/app `dependencies:` for pure contracts (`contract.dart`) and
   `assert`-guarded monitoring without harnesses, then add `temporal_prop` in
   `dev_dependencies:` for deterministic JSON counterexample replay and
@@ -206,7 +206,7 @@ dart run temporal_prop:temporal_hunt diff \
   build/temporal_prop/after/report.json
 ```
 
-See [example/stream_and_async_races.dart](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/example/stream_and_async_races.dart)
+See [example/stream_and_async_races.dart](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/example/stream_and_async_races.dart)
 for the complete runnable Stream dispose-ordering script covering pass/negative
 model checking, built-in `DartAsyncModel` + `StreamResourceModel`, and shrunk async PBT failures.
 
@@ -283,31 +283,31 @@ checks outside a test zone, set `TemporalRegistry.enabled = true` or pass
 
 | File | Description |
 |---|---|
-| [example.dart](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/example/example.dart) | Basic quickstart: algebraic `TemporalSpec` composition, `assert`-only `TemporalRegistry`, and stateless `forAll` shrinking |
-| [stream_and_async_races.dart](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/example/stream_and_async_races.dart) | Stream dispose-ordering verification (`verifySuite`), composed `DartAsyncModel` + `StreamResourceModel`, and async stateful PBT with shrinking |
-| [spec_model_pbt_bridge.dart](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/example/spec_model_pbt_bridge.dart) | Unified `TemporalModel.withSpec`, `TemporalRefinement`, `extractShortestPrefixes`, and JSON counterexample replay |
-| [pigeon_and_channel_boundary.dart](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/example/pigeon_and_channel_boundary.dart) | Pigeon / `MethodChannel` stale generation and reordered callback verification with `MediationChannelModel` |
-| [generators_and_initial_state.dart](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/example/generators_and_initial_state.dart) | Built-in `Gen` factories (`enumValue`, `dateTime`, `duration`, `uuid`, `email`, `uri`, `jsonObject`) and 3-axis `withInitialState` shrinking |
-| [benchmark_with_gen.dart](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/example/benchmark_with_gen.dart) | Deterministic `forAll` complexity gate plus `Gen`-seeded `Stopwatch` microbenchmark |
-| [memory_benchmark_and_retention.dart](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/example/memory_benchmark_and_retention.dart) | `RssMemorySampler` / `VmServiceMemorySampler` benchmarks, DDMin retention shrinking, and `DisposalLeakTracker` (`notDisposed` / `notGced` + `RetainingPath`) |
+| [example.dart](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/example/example.dart) | Basic quickstart: algebraic `TemporalSpec` composition, `assert`-only `TemporalRegistry`, and stateless `forAll` shrinking |
+| [stream_and_async_races.dart](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/example/stream_and_async_races.dart) | Stream dispose-ordering verification (`verifySuite`), composed `DartAsyncModel` + `StreamResourceModel`, and async stateful PBT with shrinking |
+| [spec_model_pbt_bridge.dart](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/example/spec_model_pbt_bridge.dart) | Unified `TemporalModel.withSpec`, `TemporalRefinement`, `extractShortestPrefixes`, and JSON counterexample replay |
+| [pigeon_and_channel_boundary.dart](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/example/pigeon_and_channel_boundary.dart) | Pigeon / `MethodChannel` stale generation and reordered callback verification with `MediationChannelModel` |
+| [generators_and_initial_state.dart](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/example/generators_and_initial_state.dart) | Built-in `Gen` factories (`enumValue`, `dateTime`, `duration`, `uuid`, `email`, `uri`, `jsonObject`) and 3-axis `withInitialState` shrinking |
+| [benchmark_with_gen.dart](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/example/benchmark_with_gen.dart) | Deterministic `forAll` complexity gate plus `Gen`-seeded `Stopwatch` microbenchmark |
+| [memory_benchmark_and_retention.dart](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/example/memory_benchmark_and_retention.dart) | `RssMemorySampler` / `VmServiceMemorySampler` benchmarks, DDMin retention shrinking, and `DisposalLeakTracker` (`notDisposed` / `notGced` + `RetainingPath`) |
 
 ## Documentation
 
-- [When to Use `temporal_prop`](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/doc/when_to_use.md) — async races, cross-boundary channels, teardown order, and Flutter phase verification
-- [Contracts, AOT Tree-Shaking, and Test Conventions](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/doc/contracts_and_treeshaking.md) — embedding `temporal_prop_core` contracts in `lib/`, preserving zero-cost AOT stripping, and structuring `test/` specs
-- [From Model Checking to Live Stateful PBT](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/doc/model_checking_to_pbt.md) — bridging `TemporalSpec`, `ModelChecker`, `TemporalRefinement`, and `temporal_hunt`
-- [Bug and Memory Leak Hunting Scenarios](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/doc/bug_and_leak_hunting_scenarios.md) — end-to-end recipes for async race exploration, DDMin retention shrinking, and `DisposalLeakTracker` (`notDisposed` / `notGced` + `RetainingPath`)
-- [Benchmarking and Complexity Verification](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/doc/benchmarking.md) — flaky-free operation bounds, `BenchmarkCase.withInput` / `withSetup`, `BenchmarkRunner`, and `BenchmarkDiff` comparisons
-- [Temporal Architecture Spec](https://github.com/dfdgsdfg/fp_di/blob/main/specs/temporal/architecture/spec.md) — formal contracts, module boundaries, and verification methodology
+- [When to Use `temporal_prop`](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/doc/when_to_use.md) — async races, cross-boundary channels, teardown order, and Flutter phase verification
+- [Contracts, AOT Tree-Shaking, and Test Conventions](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/doc/contracts_and_treeshaking.md) — embedding `temporal_prop_core` contracts in `lib/`, preserving zero-cost AOT stripping, and structuring `test/` specs
+- [From Model Checking to Live Stateful PBT](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/doc/model_checking_to_pbt.md) — bridging `TemporalSpec`, `ModelChecker`, `TemporalRefinement`, and `temporal_hunt`
+- [Bug and Memory Leak Hunting Scenarios](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/doc/bug_and_leak_hunting_scenarios.md) — end-to-end recipes for async race exploration, DDMin retention shrinking, and `DisposalLeakTracker` (`notDisposed` / `notGced` + `RetainingPath`)
+- [Benchmarking and Complexity Verification](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/doc/benchmarking.md) — flaky-free operation bounds, `BenchmarkCase.withInput` / `withSetup`, `BenchmarkRunner`, and `BenchmarkDiff` comparisons
+- [Temporal Architecture Spec](https://github.com/dfdgsdfg/temporal_prop/blob/main/specs/temporal/architecture/spec.md) — formal contracts, module boundaries, and verification methodology
 
 ## Agent Skills
 
 `temporal_prop` ships Agent Skills under `skills/` following the Dart
 `package:skills` convention:
 
-- [`temporal-prop-hunt`](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/skills/temporal-prop-hunt/SKILL.md) — Ephyra-style `temporal_hunt` hill-climbing and corpus replay workflow
-- [`temporal-prop-modeling`](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/skills/temporal-prop-modeling/SKILL.md) — `TemporalSpec`, `ModelChecker` suites, composed stdlib models, and `TemporalRefinement`
-- [`temporal-prop-contracts`](https://github.com/dfdgsdfg/fp_di/blob/main/packages/temporal_prop/skills/temporal-prop-contracts/SKILL.md) — `temporal_prop_core` embedding, release AOT tree-shaking rules, and test-side contract conventions
+- [`temporal-prop-hunt`](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/skills/temporal-prop-hunt/SKILL.md) — Ephyra-style `temporal_hunt` hill-climbing and corpus replay workflow
+- [`temporal-prop-modeling`](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/skills/temporal-prop-modeling/SKILL.md) — `TemporalSpec`, `ModelChecker` suites, composed stdlib models, and `TemporalRefinement`
+- [`temporal-prop-contracts`](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/skills/temporal-prop-contracts/SKILL.md) — `temporal_prop_core` embedding, release AOT tree-shaking rules, and test-side contract conventions
 
 Install bundled skills into your workspace with:
 

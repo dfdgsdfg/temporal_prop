@@ -1,8 +1,8 @@
 name: temporal_prop_flutter
 description: "Agent-driven temporal verification and property-based UI testing for Flutter: shrink route/timer races and controller leaks, capture state PNGs, and replay in @Preview."
 version: 0.1.3
-repository: https://github.com/dfdgsdfg/fp_di/tree/main/packages/temporal_prop_flutter
-issue_tracker: https://github.com/dfdgsdfg/fp_di/issues
+repository: https://github.com/dfdgsdfg/temporal_prop/tree/main/packages/temporal_prop_flutter
+issue_tracker: https://github.com/dfdgsdfg/temporal_prop/issues
 topics:
   - temporal-logic
   - verification

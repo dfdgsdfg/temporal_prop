@@ -47,7 +47,7 @@ jobs:
           fi
 
       - name: Tests
-        run: dart run agents/scripts/test_core.dart packages/temporal_prop/test
+        run: dart run tool/test_core.dart packages/temporal_prop/test
 
       - name: Example
         run: dart run --enable-asserts packages/temporal_prop/example/example.dart
