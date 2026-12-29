@@ -189,11 +189,11 @@ All criteria bind directly to [requirements.md](requirements.md#verification).
 - **Pass:** `dart run --enable-asserts` exits 0 for both examples.
 - **Evidence:** present — `packages/temporal_prop/example/`.
 
-### <a id="v-l-tp-bm-001"></a>V-L-TP-BM-001 — `[lint]` Zero-dependency boundary, ontology, and spec validation
+### <a id="v-l-tp-bm-001"></a>V-L-TP-BM-001 — `[lint]` Zero-dependency boundary and spec validation
 
 - **Layer:** static-analysis
-- **Target:** `packages/temporal_prop/pubspec.yaml`, `packages/temporal_prop/lib/benchmark.dart`, `specs/temporal/benchmark/`, `ontology/temporal.yml`
-- **Files:** [`packages/temporal_prop/pubspec.yaml`](../../../packages/temporal_prop/pubspec.yaml), [`agents/scripts/validate_specs.dart`](../../../agents/scripts/validate_specs.dart), [`agents/scripts/check_boundaries.dart`](../../../agents/scripts/check_boundaries.dart), [`agents/scripts/check_vocabulary.dart`](../../../agents/scripts/check_vocabulary.dart)
+- **Target:** `packages/temporal_prop/pubspec.yaml`, `packages/temporal_prop/lib/benchmark.dart`, `specs/temporal/benchmark/`
+- **Files:** [`packages/temporal_prop/pubspec.yaml`](../../../packages/temporal_prop/pubspec.yaml), [`agents/scripts/validate_specs.dart`](../../../agents/scripts/validate_specs.dart), [`agents/scripts/check_boundaries.dart`](../../../agents/scripts/check_boundaries.dart)
 - **Fixtures:** repository workspace
-- **Pass:** `dart analyze`, `check_boundaries.dart`, `validate_specs.dart --final`, and `check_vocabulary.dart --prose` exit 0 with zero errors or warnings.
+- **Pass:** `dart analyze`, `check_boundaries.dart`, and `validate_specs.dart --final` exit 0 with zero errors or warnings.
 - **Evidence:** present — verified across workspace tooling.

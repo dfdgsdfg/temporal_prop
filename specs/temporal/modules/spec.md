@@ -13,7 +13,7 @@ tags: [temporal, modules, stdlib, model-packs, verification, flutter]
 
 `temporal_prop` organizes reusable `TemporalModule` definitions into three tiers modeled after TypeScript's type distribution model: built-in Dart stdlib modules in `temporal_prop/stdlib.dart` (Tier 1), external `@types`-style model packs bundled as one package per target with a pure-Dart `models.dart` sub-library alongside `assert`-only runtime probes plus pure-Dart reference protocol packs in `temporal_prop/packs.dart` (Tier 2), and first-party self-bundled verification modules inside workspace packages (Tier 3). Each module exposes finite value-equal state, coarse/detailed abstraction profiles, explicit `WF`/`SF` fairness, and self-describing `TemporalPackDescriptor` metadata.
 
-This design fulfills [the temporal modules requirements](requirements.md), records durable choices in [the decision log](log.md), and aligns with [Project architecture](../architecture/spec.md), [Verification checker](../checker/spec.md), [Spec-to-model bridge](../bridge/spec.md), and [State machine temporal verification](../../state_machine/temporal/spec.md).
+This design fulfills [the temporal modules requirements](requirements.md), records durable choices in [the decision log](log.md), and aligns with [Project architecture](../architecture/spec.md), [Verification checker](../checker/spec.md), and [Spec-to-model bridge](../bridge/spec.md).
 
 ## Context & Boundaries
 

@@ -53,8 +53,8 @@ seeding.
   ASTs or bytecode via `build_runner` or static symbolic execution.
 - Runtime wall-clock `Duration` timeout verification inside untimed explicit-state
   `ModelChecker` BFS (owned by [Runtime monitor](../monitor/requirements.md)).
-- External JVM TLC execution, owned by
-  [Formal self-verification](../../verification/formal/requirements.md).
+- External JVM TLC execution, covered by differential smoke fixtures under
+  `verification/tla/differential/` and `verification/test/tlc_differential_test.dart`.
 
 ## User Stories
 

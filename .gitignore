@@ -8,5 +8,9 @@ build/
 coverage/
 output/
 tmp/
+
+# Agent-local state; keep reusable rules and scripts tracked.
+agents/agent-memory/
+agents/scratchpads/
 specs/**/plan.md
 verification/.toolchain/
