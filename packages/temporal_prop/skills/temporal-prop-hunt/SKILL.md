@@ -31,6 +31,11 @@ cases in a Dart ViewModel, state machine, or Flutter widget tree guarded by a
   primitives directly into strong wrappers
   (`Gen.integer(min: 1, max: 5).map(RequestId.new)`) so generated inputs stay
   valid by construction instead of tripping action guards.
+- **Compose constructively instead of filtering**: Build dependent fields with
+  `Gen.combine2`..`combine8`, `.flatMap(...)`, and `Gen.frequency(...)` so
+  `Gen.where(...)` does not throw `GeneratorFilterExhaustedError` or inflate
+  `guardBlocked`. See the `temporal-prop-generators` skill for full `Gen<T>`
+  combinator and `forAll*` patterns.
 - **Shrink jointly across 3 axes**: Pair `TemporalGenerator.withInitialState`
   (Rose-tree initial state) with `PbtAction.withInput` (payload `Gen`) and DDMin
   step elimination to produce minimal failing examples.
@@ -38,6 +43,39 @@ cases in a Dart ViewModel, state machine, or Flutter widget tree guarded by a
   `ModelChecker.extractShortestPrefixes` or
   `TemporalRefinement.toGenerator(useBfsPrefixes: true)` when random walks
   rarely pass early setup gates.
+
+```dart
+final gen = TemporalGenerator.withInitialState<SessionHost, SessionInit>(
+  name: 'SessionHunt',
+  initialState: Gen.combine2(
+    Gen.integer(min: 1, max: 8).map(SessionId.new),
+    Gen.enumValue(AuthMode.values),
+  ).map((t) => (id: t.$1, mode: t.$2)),
+  create: (init, rng, fuzz) => SessionHost(init, fuzz),
+  actions: [
+    PbtAction.withInput<SessionHost, RequestId>(
+      name: 'Send',
+      input: Gen.integer(min: 1, max: 5).map(RequestId.new),
+      weight: 3,
+      guard: (h) => h.isOpen,
+      run: (h, reqId, ctx) {
+        ctx.classify('send');
+        h.send(reqId);
+      },
+    ),
+    PbtAction.guided(
+      name: 'Drop',
+      run: (h, ctx) {
+        ctx.tag('state', h.isOpen ? 'open' : 'closed');
+        h.drop();
+      },
+    ),
+    PbtAction.sync('Close', (h) => h.close()),
+  ],
+  dispose: (h) => h.dispose(),
+  requireTriggered: const ['NoSendAfterClose'],
+);
+```
 
 ## CLI Workflow
 

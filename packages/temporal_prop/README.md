@@ -306,6 +306,7 @@ checks outside a test zone, set `TemporalRegistry.enabled = true` or pass
 `package:skills` convention:
 
 - [`temporal-prop-hunt`](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/skills/temporal-prop-hunt/SKILL.md) — Ephyra-style `temporal_hunt` hill-climbing and corpus replay workflow
+- [`temporal-prop-generators`](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/skills/temporal-prop-generators/SKILL.md) — constructive `Gen<T>` combinators, stateless `forAll*`, `TemporalGenerator`, and `PbtAction` patterns
 - [`temporal-prop-modeling`](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/skills/temporal-prop-modeling/SKILL.md) — `TemporalSpec`, `ModelChecker` suites, composed stdlib models, and `TemporalRefinement`
 - [`temporal-prop-contracts`](https://github.com/dfdgsdfg/temporal_prop/blob/main/packages/temporal_prop/skills/temporal-prop-contracts/SKILL.md) — `temporal_prop_core` embedding, release AOT tree-shaking rules, and test-side contract conventions
 

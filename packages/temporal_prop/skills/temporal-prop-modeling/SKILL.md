@@ -93,11 +93,17 @@ runtime boundaries:
   under `AsyncInterleavingMode.concurrent` or `mixed` and shrink jointly across
   `TemporalGenerator.withInitialState` and `PbtAction.withInput`.
 - Use stateless `Gen` factories (`enumValue`, `dateTime`, `duration`, `bigInt`,
-  `uuid`, `slug`, `email`, `uri`, `jsonObject`) with `forAll` /
-  `forAllParallel`, including deterministic operation-count complexity gates,
-  and pair `BenchmarkCase.withInput` / `BenchmarkCase.withSetup` with
-  `BenchmarkRunner` and `BenchmarkDiff` for `Gen`-seeded microbenchmarks.
-- Enforce non-vacuity on passing PBT suites using `requireTriggered`.
+  `uuid`, `slug`, `email`, `uri`, `jsonObject`) composed with
+  `Gen.combine2`..`combine8`, `.flatMap(...)`, and `Gen.frequency(...)`
+  (avoid heavy `Gen.where` filtering to prevent
+  `GeneratorFilterExhaustedError`). Run properties with `forAll`,
+  `forAllGuided(..., requireClassified: [...])`, or `forAllParallel`
+  (including deterministic operation-count complexity gates), and pair
+  `BenchmarkCase.withInput` / `BenchmarkCase.withSetup` with `BenchmarkRunner`
+  and `BenchmarkDiff` for `Gen`-seeded microbenchmarks. See the
+  `temporal-prop-generators` skill for combinator and `PbtAction` templates.
+- Enforce non-vacuity on passing PBT suites using `requireTriggered` (stateful)
+  or `requireClassified` (stateless).
 
 ## Pitfalls & Caveats
 

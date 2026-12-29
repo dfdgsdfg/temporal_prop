@@ -60,7 +60,39 @@ debug apps unless opted in with `TemporalRegistry.enabled = true` or
 - Run `widgetPropertyTest` or `runWidgetPropertyTest` inside `testWidgets` to
   interleave UI actions, fractional `tester.pump(duration)` advances, and
   `AsyncFuzzController` completions inside `FakeAsync`, shrinking failures
-  automatically.
+  automatically. Use `WidgetPbtAction.sync` only for synchronous mutations,
+  `WidgetPbtAction` for async `tester.*` calls, and `WidgetPbtAction.guided`
+  for `ctx.classify` / `ctx.tag` observability or sampling `Gen<T>` payloads
+  via `gen.generate(ctx.rng, size: 32).value` (see `temporal-prop-generators`
+  for `Gen<T>` combinators):
+
+```dart
+await widgetPropertyTest<PageHarness>(
+  setup: (rng, fuzz) => setupPage(tester, fuzz),
+  pump: ([duration]) => tester.pump(duration),
+  teardown: (h) => h.dispose(tester),
+  actions: [
+    WidgetPbtAction.sync('Toggle', (h) => h.toggle()),
+    WidgetPbtAction<PageHarness>(
+      name: 'TapSubmit',
+      guard: (h) => h.canSubmit,
+      run: (h, _, _) async => tester.tap(find.byKey(submitKey)),
+    ),
+    WidgetPbtAction.guided(
+      name: 'EnterSlug',
+      run: (h, ctx) async {
+        final slug = Gen.slug(minLength: 2, maxLength: 12)
+            .generate(ctx.rng, size: 16)
+            .value;
+        ctx.classify('enterSlug');
+        ctx.tag('len', slug.length > 6 ? 'long' : 'short');
+        await tester.enterText(find.byKey(slugFieldKey), slug);
+      },
+    ),
+  ],
+  requireTriggered: const ['NoBuildPhaseSideEffects'],
+);
+```
 - Pass `trackDisposedObjects: true` (or use `TemporalAllocationTracker` built on
   `FlutterMemoryAllocations`) to catch and shrink controller overwrites in
   `didUpdateWidget` and create-after-dispose `ValueNotifier` leaks as
